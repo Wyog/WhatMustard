@@ -1,0 +1,221 @@
+{
+  "entities": {
+    "AvatarConfig": {
+      "title": "AvatarConfig",
+      "description": "Mii-inspired customizable character avatar configuration",
+      "type": "object",
+      "properties": {
+        "style": { "type": "string", "enum": ["mii", "chibi", "pixel", "cyber"] },
+        "skinHex": { "type": "string" },
+        "hairStyle": { "type": "integer" },
+        "hairHex": { "type": "string" },
+        "eyeStyle": { "type": "integer" },
+        "eyebrowStyle": { "type": "integer" },
+        "mouthStyle": { "type": "integer" },
+        "accessory": { "type": "integer" },
+        "outfitHex": { "type": "string" }
+      },
+      "required": ["style", "skinHex", "hairStyle", "hairHex", "eyeStyle", "mouthStyle", "accessory", "outfitHex"]
+    },
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Private user account with username, PIN hash, wallet credits, discovered Easter eggs, and connected bridges",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "username": { "type": "string" },
+        "displayName": { "type": "string" },
+        "pinHash": { "type": "string" },
+        "walletBalanceCents": { "type": "integer" },
+        "selectedBackgroundId": { "type": "integer" },
+        "disappearingHours": { "type": "integer" },
+        "discoveredEggs": { "type": "array" },
+        "connectedNetworks": { "type": "array" },
+        "avatarConfig": { "$ref": "#/entities/AvatarConfig" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "username", "displayName", "pinHash", "walletBalanceCents", "selectedBackgroundId", "discoveredEggs", "connectedNetworks", "avatarConfig", "createdAt"]
+    },
+    "PublicProfile": {
+      "title": "PublicProfile",
+      "description": "Non-PII public profile for username search, follow system, checkmarks, and avatar display",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "username": { "type": "string" },
+        "displayName": { "type": "string" },
+        "bio": { "type": "string" },
+        "badgeType": { "type": "string", "enum": ["none", "verified", "mustard_pro", "school_verified"] },
+        "discoverable": { "type": "boolean" },
+        "followersCount": { "type": "integer" },
+        "followingCount": { "type": "integer" },
+        "avatarConfig": { "$ref": "#/entities/AvatarConfig" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "username", "displayName", "bio", "badgeType", "discoverable", "followersCount", "followingCount", "avatarConfig", "createdAt"]
+    },
+    "FriendEntry": {
+      "title": "FriendEntry",
+      "description": "User friend or follow connection",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "targetUid": { "type": "string" },
+        "targetUsername": { "type": "string" },
+        "targetDisplayName": { "type": "string" },
+        "status": { "type": "string", "enum": ["friend", "following", "requested"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "targetUid", "targetUsername", "targetDisplayName", "status", "createdAt"]
+    },
+    "FamilyMember": {
+      "title": "FamilyMember",
+      "description": "Bloodline family tree member (Mom, Dad, Sister, Brother, etc.)",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "relation": { "type": "string", "enum": ["Mom", "Dad", "Sister", "Brother", "Grandma", "Grandpa", "Aunt", "Uncle", "Cousin"] },
+        "name": { "type": "string" },
+        "linkedUsername": { "type": "string" },
+        "note": { "type": "string" },
+        "avatarConfig": { "$ref": "#/entities/AvatarConfig" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "relation", "name", "linkedUsername", "note", "avatarConfig", "createdAt"]
+    },
+    "MoneyGift": {
+      "title": "MoneyGift",
+      "description": "In-app money gift transaction without needing an external bank app",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "recipientName": { "type": "string" },
+        "recipientUsername": { "type": "string" },
+        "amountCents": { "type": "integer" },
+        "wrapStyle": { "type": "string", "enum": ["mustard_drop", "red_envelope", "birthday_gold", "coffee_treat"] },
+        "note": { "type": "string" },
+        "direction": { "type": "string", "enum": ["sent", "received"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "recipientName", "recipientUsername", "amountCents", "wrapStyle", "note", "direction", "createdAt"]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "Direct chat, group, school group, family chat, or multi-network bridge thread",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "title": { "type": "string" },
+        "convType": { "type": "string", "enum": ["direct", "group", "school", "family", "bridge"] },
+        "network": { "type": "string", "enum": ["whatmustard", "signal", "messenger", "whatsapp", "telegram", "qq", "wechat", "discord", "imessage", "snapchat"] },
+        "schoolTag": { "type": "string" },
+        "backgroundId": { "type": "integer" },
+        "memberUids": { "type": "array" },
+        "lastMessageText": { "type": "string" },
+        "lastMessageCheckmark": { "type": "string", "enum": ["sent", "delivered", "read"] },
+        "discoverableGroup": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "convType", "network", "backgroundId", "memberUids", "lastMessageText", "lastMessageCheckmark", "discoverableGroup", "createdAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Message inside a conversation with checkmarks, filter, game move, or money gift",
+      "type": "object",
+      "properties": {
+        "conversationId": { "type": "string" },
+        "senderId": { "type": "string" },
+        "senderUsername": { "type": "string" },
+        "text": { "type": "string" },
+        "messageType": { "type": "string", "enum": ["text", "game_invite", "money_gift", "youtube_clip", "easter_egg", "shop_item", "voice_note", "attachment"] },
+        "checkmark": { "type": "string", "enum": ["sent", "delivered", "read"] },
+        "filterId": { "type": "integer" },
+        "giftAmountCents": { "type": "integer" },
+        "gameMoveData": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "discoverable": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["conversationId", "senderId", "senderUsername", "text", "messageType", "checkmark", "memberUids", "discoverable", "createdAt"]
+    },
+    "Story": {
+      "title": "Story",
+      "description": "24-hour social story styled with one of 300 filters and 450 backgrounds",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string" },
+        "authorUsername": { "type": "string" },
+        "caption": { "type": "string" },
+        "filterId": { "type": "integer" },
+        "backgroundId": { "type": "integer" },
+        "stickerText": { "type": "string" },
+        "active": { "type": "boolean" },
+        "viewCount": { "type": "integer" },
+        "avatarConfig": { "$ref": "#/entities/AvatarConfig" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorId", "authorUsername", "caption", "filterId", "backgroundId", "stickerText", "active", "viewCount", "avatarConfig", "createdAt"]
+    },
+    "WatchRoom": {
+      "title": "WatchRoom",
+      "description": "In-app Watch YouTube Together party room",
+      "type": "object",
+      "properties": {
+        "hostId": { "type": "string" },
+        "hostUsername": { "type": "string" },
+        "title": { "type": "string" },
+        "youtubeVideoId": { "type": "string" },
+        "playing": { "type": "boolean" },
+        "positionSeconds": { "type": "integer" },
+        "viewerCount": { "type": "integer" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["hostId", "hostUsername", "title", "youtubeVideoId", "playing", "positionSeconds", "viewerCount", "active", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "Private user profile, PIN hash, wallet credits, Easter egg progress, and bridge handles"
+    },
+    "/users/{userId}/friends/{friendId}": {
+      "schema": { "$ref": "#/entities/FriendEntry" },
+      "description": "User friend and follow connections"
+    },
+    "/users/{userId}/family/{memberId}": {
+      "schema": { "$ref": "#/entities/FamilyMember" },
+      "description": "User family bloodline tree entries"
+    },
+    "/users/{userId}/gifts/{giftId}": {
+      "schema": { "$ref": "#/entities/MoneyGift" },
+      "description": "User money gift ledger"
+    },
+    "/public_profiles/{userId}": {
+      "schema": { "$ref": "#/entities/PublicProfile" },
+      "description": "Public non-PII profiles for username discovery and follow counts"
+    },
+    "/conversations/{conversationId}": {
+      "schema": { "$ref": "#/entities/Conversation" },
+      "description": "Direct chats, groups, school groups, family chats, and multi-network bridges"
+    },
+    "/conversations/{conversationId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Messages inside a conversation"
+    },
+    "/stories/{storyId}": {
+      "schema": { "$ref": "#/entities/Story" },
+      "description": "Active stories with filters and backgrounds"
+    },
+    "/watch_rooms/{roomId}": {
+      "schema": { "$ref": "#/entities/WatchRoom" },
+      "description": "Watch YouTube Together rooms"
+    }
+  }
+}

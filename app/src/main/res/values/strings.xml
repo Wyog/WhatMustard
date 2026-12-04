@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">Whatmustard</string>
+    <string name="tagline_no_phone">No phone number needed</string>
+    <string name="privacy_promise">Nobody watches your chats. Available everywhere.</string>
+    <string name="sign_in_google">Continue with Google</string>
+    <string name="tab_chats">Chats</string>
+    <string name="tab_social">Circles</string>
+    <string name="tab_watch">Watch</string>
+    <string name="tab_arcade">Arcade</string>
+    <string name="tab_vault">Studio</string>
+</resources>

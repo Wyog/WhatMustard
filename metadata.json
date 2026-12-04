@@ -1,0 +1,6 @@
+{
+  "name": "Whatmustard",
+  "description": "Privacy-first social messaging app with custom Mii-style avatars, multi-network chat bridges, watch-together YouTube rooms, family bloodline tree, school groups, stories, mini-games, filters, backgrounds, and money gifts.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
